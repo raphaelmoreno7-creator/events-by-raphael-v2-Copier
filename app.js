@@ -156,7 +156,7 @@
   }
 
   function showView(name) {
-    ["homeView", "invitationView", "adminView"].forEach(id =>
+    ["homeView", "invitationView", "unavailableView", "adminView"].forEach(id =>
       $(id).classList.add("hidden")
     );
 
@@ -168,17 +168,29 @@
     );
   }
 
+  function showUnavailable(event = null) {
+    const t = event ? parseTheme(event.theme) : { ...defaultTheme };
+    const card = $("unavailableCard");
+    const cover = $("unavailableCover");
+
+    if (card) card.style.cssText = themeVars(t);
+    if (cover) {
+      cover.style.cssText =
+        `background:linear-gradient(135deg,${t.primary},${t.secondary});color:${t.text}`;
+    }
+
+    showView("unavailableView");
+  }
+
   async function loadInvitation(id) {
     const { data: e, error } = await db
       .from("events")
       .select("*")
       .eq("id", id)
-      .eq("status", "published")
       .maybeSingle();
 
-    if (error || !e) {
-      showView("homeView");
-      toast("Cette invitation n'est pas disponible.");
+    if (error || !e || e.status !== "published") {
+      showUnavailable(error ? null : e);
       return;
     }
 
@@ -949,6 +961,11 @@
     $("rsvpForm").addEventListener("submit", handleRsvp);
 
     $("backHomeBtn").onclick = () => {
+      history.pushState({}, "", location.pathname);
+      showView("homeView");
+    };
+
+    $("backUnavailableBtn").onclick = () => {
       history.pushState({}, "", location.pathname);
       showView("homeView");
     };
