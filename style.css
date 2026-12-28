@@ -73,3 +73,105 @@ a:focus-visible{
     padding:20px 15px;
   }
 }
+
+
+/* Page élégante des invitations clôturées */
+.unavailable-shell{
+  max-width:860px;
+  margin:48px auto 80px;
+  padding:0 20px;
+}
+.unavailable-card{
+  --event-primary:#9fc8e8;
+  --event-secondary:#e7f0f7;
+  --event-accent:#c6a56a;
+  --event-text:#253447;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.9);
+  border-radius:28px;
+  background:#fff;
+  box-shadow:0 22px 65px rgba(28,39,54,.10);
+}
+.unavailable-cover{
+  min-height:340px;
+  padding:clamp(38px,7vw,72px) clamp(24px,8vw,76px);
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center;
+  background:linear-gradient(135deg,var(--event-primary),var(--event-secondary));
+  color:var(--event-text);
+}
+.unavailable-emblem{
+  width:54px;
+  height:54px;
+  display:grid;
+  place-items:center;
+  border:1px solid currentColor;
+  border-radius:50%;
+  font:italic 30px Georgia,serif;
+  margin-bottom:25px;
+}
+.unavailable-eyebrow{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  opacity:.78;
+}
+.unavailable-cover h1{
+  max-width:620px;
+  margin:20px 0 15px;
+  font:800 clamp(32px,5vw,51px)/1.12 Manrope,serif;
+  letter-spacing:-.045em;
+}
+.unavailable-rule{
+  width:54px;
+  height:1px;
+  margin:5px 0 18px;
+  background:var(--event-accent);
+}
+.unavailable-cover p{
+  max-width:510px;
+  margin:0;
+  line-height:1.8;
+  opacity:.85;
+}
+.unavailable-content{
+  padding:clamp(28px,5vw,48px) 24px;
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+}
+.unavailable-content p{
+  max-width:460px;
+  margin:0 0 24px;
+  color:var(--muted);
+  line-height:1.8;
+}
+.unavailable-content .btn-primary{
+  background:var(--event-primary);
+  color:var(--event-text);
+}
+.unavailable-signature{
+  margin-top:34px;
+  padding-top:20px;
+  width:min(300px,100%);
+  border-top:1px solid var(--line);
+  font:800 11px Manrope,sans-serif;
+  letter-spacing:.16em;
+}
+.unavailable-signature span{
+  display:block;
+  margin-top:5px;
+  color:var(--muted);
+  font:500 10px "DM Sans",sans-serif;
+  letter-spacing:.12em;
+}
+@media(max-width:600px){
+  .unavailable-shell{margin:24px auto 55px;padding:0 14px}
+  .unavailable-cover{min-height:300px;padding:36px 22px}
+  .unavailable-card{border-radius:20px}
+}
