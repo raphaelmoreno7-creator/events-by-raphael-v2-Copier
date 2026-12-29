@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183b69"/><stop offset=".52" stop-color="#071a38"/><stop offset="1" stop-color="#315987"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".45" stop-color="#c99b4c"/><stop offset="1" stop-color="#fff0c4"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8f4"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="512" height="512" rx="76" fill="#9ab8da"/>
+<rect x="17" y="17" width="478" height="478" rx="65" fill="url(#bg)" stroke="url(#gold)" stroke-width="5"/>
+<path d="M25 92 Q256 -4 487 92" fill="none" stroke="#7196c2" stroke-opacity=".22" stroke-width="20"/>
+<g fill="url(#gold)" stroke="#fff1c8" stroke-width="2">
+ <path d="M195 111 L211 72 L256 99 L301 72 L317 111 L299 126 L213 126Z"/>
+ <path d="M211 72 L205 45 L226 61 L256 24 L286 61 L307 45 L301 72 L256 99Z"/>
+ <circle cx="205" cy="45" r="6"/><circle cx="256" cy="24" r="7"/><circle cx="307" cy="45" r="6"/>
+</g>
+<rect x="91" y="126" width="330" height="210" rx="24" fill="#000" opacity=".22" filter="url(#shadow)"/>
+<rect x="88" y="119" width="336" height="214" rx="24" fill="url(#paper)" stroke="url(#gold)" stroke-width="5"/>
+<path d="M88 143 Q88 119 112 119 H400 Q424 119 424 143 V166 H88Z" fill="#102c52" stroke="url(#gold)" stroke-width="3"/>
+<g fill="none" stroke="url(#gold)" stroke-width="12"><path d="M157 111v39q0 17 17 17t17-17v-39"/><path d="M321 111v39q0 17 17 17t17-17v-39"/></g>
+<g fill="#9db9d9" stroke="#6688b3" stroke-width="2">
+ <rect x="119" y="188" width="48" height="44" rx="8"/><rect x="184" y="188" width="48" height="44" rx="8"/><rect x="249" y="188" width="48" height="44" rx="8"/><rect x="314" y="188" width="48" height="44" rx="8"/>
+ <rect x="119" y="248" width="48" height="44" rx="8"/><rect x="184" y="248" width="48" height="44" rx="8"/><rect x="249" y="248" width="48" height="44" rx="8"/><rect x="314" y="248" width="48" height="44" rx="8"/>
+</g>
+<rect x="314" y="188" width="48" height="44" rx="8" fill="url(#gold)" stroke="#9e7537" stroke-width="2"/>
+<path d="M338 195l5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1Z" fill="#fff7df"/>
+<text x="256" y="389" text-anchor="middle" fill="#fff9ed" stroke="#c89b53" stroke-width="1" paint-order="stroke" font-family="Georgia,serif" font-size="57" letter-spacing="2">EVENTS</text>
+<text x="256" y="438" text-anchor="middle" fill="#fff8e9" font-family="cursive" font-style="italic" font-size="37">by Raphaël</text>
+<path d="M91 454h100m130 0h100" stroke="url(#gold)" stroke-width="3"/>
+<path d="M256 444l8 10-8 10-8-10Z" fill="url(#gold)"/>
+</svg>
