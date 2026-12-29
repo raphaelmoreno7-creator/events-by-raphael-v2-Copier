@@ -351,30 +351,28 @@
   }
 
   function fillEventFilters() {
-    const options =
-      '<option value="all">Tous les événements</option>' +
-      state.events.map(e =>
-        `<option value="${e.id}">${escapeHtml(e.title)}</option>`
-      ).join("");
-
     ["guestEventFilter", "responseEventFilter", "arrivalEventFilter"].forEach(id => {
       const el = $(id);
       if (!el) return;
 
       const previous = el.value;
-      el.innerHTML = options;
+      el.innerHTML =
+        '<option value="">Sélectionner un événement</option>' +
+        state.events.map(e =>
+          `<option value="${e.id}">${escapeHtml(e.title)}</option>`
+        ).join("");
 
-      if ([...el.options].some(o => o.value === previous)) {
-        el.value = previous;
-      }
+      el.value = state.events.some(e => e.id === previous) ? previous : "";
     });
   }
 
   function renderGuests() {
     const id = $("guestEventFilter").value;
-    const rows = state.invitees.filter(g =>
-      id === "all" || g.event_id === id
-    );
+    if (!id) {
+      $("adminGuests").innerHTML = '<div class="empty-state">Sélectionne un événement pour afficher ses invités.</div>';
+      return;
+    }
+    const rows = state.invitees.filter(g => g.event_id === id);
 
     $("adminGuests").innerHTML = rows.length
       ? `
@@ -423,8 +421,13 @@
     const status = $("responseStatusFilter").value;
     const q = $("responseSearch").value.toLowerCase();
 
+    if (!eid) {
+      $("adminResponses").innerHTML = '<div class="empty-state">Sélectionne un événement pour afficher ses réponses.</div>';
+      return;
+    }
+
     const rows = state.rsvps.filter(r =>
-      (eid === "all" || r.event_id === eid) &&
+      r.event_id === eid &&
       (status === "all" || r.attendance === status) &&
       r.guest_name.toLowerCase().includes(q)
     );
@@ -471,11 +474,15 @@
     const container = $("adminArrivals");
     if (!container) return;
 
-    const filter = $("arrivalEventFilter")?.value || "all";
+    const filter = $("arrivalEventFilter")?.value || "";
+    if (!filter) {
+      $("arrivalSummary").textContent = "Sélectionne un événement pour afficher le suivi des arrivées.";
+      container.innerHTML = "";
+      return;
+    }
 
     const rows = state.invitees.filter(g =>
-      g.status === "confirmed" &&
-      (filter === "all" || g.event_id === filter)
+      g.status === "confirmed" && g.event_id === filter
     );
 
     const arrived = rows.filter(g => !!g.arrived_at).length;
